@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spartans Unisex Fitness Hub | Dehradun</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:#0b0f1a;
+color:#fff;
+scroll-behavior:smooth;
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:#0b0f1a;
+position:sticky;
+top:0;
+box-shadow:0 2px 15px rgba(0,0,0,0.5);
+z-index:1000;
+}
+
+nav h1{
+color:#ff2e2e;
+font-size:1.2rem;
+}
+
+.nav-links a{
+margin-left:20px;
+color:#fff;
+text-decoration:none;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+
+background:
+radial-gradient(circle at 20% 30%, rgba(255,0,0,0.25), transparent 40%),
+radial-gradient(circle at 80% 70%, rgba(0,102,255,0.25), transparent 40%),
+linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.95)),
+url('spartan-banner.png') center/cover no-repeat;
+
+background-attachment: fixed;
+}
+
+.hero h2{
+font-size:3.8rem;
+}
+
+.hero p{
+margin-top:15px;
+font-weight:600;
+}
+
+/* BUTTON */
+.btn{
+background:#ff2e2e;
+padding:15px 30px;
+border:none;
+border-radius:8px;
+margin-top:30px;
+cursor:pointer;
+color:#fff;
+font-weight:600;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 10px 30px rgba(255,0,0,0.6);
+}
+
+/* POPUP */
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+}
+
+.popup-box{
+background:#111827;
+padding:25px;
+border-radius:12px;
+text-align:center;
+}
+
+/* SECTIONS */
+section{
+padding:80px 20px;
+text-align:center;
+}
+
+.section-title{
+color:#ff2e2e;
+font-size:2.5rem;
+}
+
+/* FEATURES */
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+max-width:1100px;
+margin:auto;
+}
+
+.feature-box{
+background:#111827;
+padding:25px;
+border-radius:12px;
+transition:0.3s;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.feature-box:hover{
+transform:translateY(-12px) scale(1.03);
+box-shadow:0 20px 50px rgba(255,0,0,0.4);
+}
+
+/* TIMINGS */
+.timing-box{
+background:#111827;
+padding:30px;
+border-radius:12px;
+max-width:500px;
+margin:auto;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.timing{
+font-size:1.2rem;
+margin:10px 0;
+}
+
+/* 🔥 NEW CLEAN GALLERY */
+.gallery{
+display:flex;
+gap:20px;
+overflow-x:auto;
+padding:20px;
+scroll-snap-type:x mandatory;
+}
+
+.gallery::-webkit-scrollbar{
+height:8px;
+}
+
+.gallery::-webkit-scrollbar-thumb{
+background:#ff2e2e;
+border-radius:10px;
+}
+
+.gallery img{
+flex:0 0 85%;
+max-width:400px;
+height:260px;
+object-fit:cover;
+border-radius:12px;
+scroll-snap-align:center;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* DESKTOP GRID */
+@media(min-width:768px){
+.gallery{
+flex-wrap:wrap;
+justify-content:center;
+overflow:visible;
+}
+
+.gallery img{
+flex:0 0 300px;
+height:220px;
+}
+}
+
+/* WHATSAPP */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:#fff;
+padding:15px 18px;
+border-radius:50%;
+font-size:22px;
+text-decoration:none;
+box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+/* FOOTER */
+footer{
+background:#020617;
+padding:20px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h1>SPARTANS UNISEX FITNESS HUB</h1>
+<div class="nav-links">
+<a href="#features">Features</a>
+<a href="#timings">Timings</a>
+<a href="#gallery">Gallery</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<h2>Train Like a Spartan.<br>Build Strength That Commands Respect.</h2>
+<p>WE MUST EMBRACE PAIN AND BURN IT AS FUEL FOR OUR JOURNEY.</p>
+<button class="btn" onclick="showPopup()">Book Free Trial</button>
+</div>
+</section>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="popup-box">
+<h3>Contact Spartans Gym</h3>
+<p>📍 Smith Nagar Chowk, Prem Nagar</p>
+<p>📞 +91 88473 37798</p>
+<button onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+<h2 class="section-title">Why Spartans</h2>
+
+<div class="features">
+<div class="feature-box">💪 Beginner Friendly</div>
+<div class="feature-box">🏋️ Precision Equipment</div>
+<div class="feature-box">🌬️ Comfortable Environment</div>
+<div class="feature-box">💰 Affordable</div>
+<div class="feature-box">🤝 Inclusive</div>
+<div class="feature-box">🔥 Real Results</div>
+</div>
+</section>
+
+<!-- TIMINGS -->
+<section id="timings">
+<h2 class="section-title">Gym Timings</h2>
+
+<div class="timing-box">
+<p class="timing">🌅 Morning: 5:00 AM – 9:00 AM</p>
+<p class="timing">🌇 Evening: 4:00 PM – 9:00 PM</p>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+<h2 class="section-title">Inside Our Gym</h2>
+
+<div class="gallery">
+<img src="gym1.jpg">
+<img src="gym2.jpg">
+<img src="gym3.jpg">
+<img src="gym4.jpg">
+<img src="gym5.jpg">
+<img src="gym6.jpg">
+<img src="gym7.jpg">
+<img src="gym8.jpg">
+</div>
+
+</section>
+
+<footer>
+<p>© Spartans Unisex Fitness Hub</p>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/918847337798" class="whatsapp">💬</a>
+
+<script>
+function showPopup(){
+document.getElementById("popup").style.display="flex";
+}
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
